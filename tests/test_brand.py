@@ -23,13 +23,13 @@ def raises(fn: object, *args: object) -> str:
 
 
 def test_brand_file_is_valid() -> None:
-    """The repository brand loads and names Frontier-HVE with the aria prefix, .aria state folder, ARIA logo and HVE Activity Bar icon."""
+    """The repository brand loads and names HIVE with the aria prefix, .aria state folder, HIVE logo and matching Activity Bar icon."""
     assert brand.BRAND == {
-        "product": "Frontier-HVE",
+        "product": "HIVE",
         "prefix": "aria",
         "state_dir": ".aria",
-        "logo": "extension/ui/media/aria.png",
-        "activity_icon": "extension/ui/media/hve.svg",
+        "logo": "extension/ui/media/hive.png",
+        "activity_icon": "extension/ui/media/hive-activity.svg",
     }, brand.BRAND
 
 
@@ -104,7 +104,7 @@ def test_two_separate_branded_vsix_builds() -> None:
     aria_pkg_before = (EXTENSION / "package.json").read_text(encoding="utf-8")
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        (root / "nova-logo.png").write_bytes((EXTENSION / "ui" / "media" / "aria.png").read_bytes())
+        (root / "nova-logo.png").write_bytes((EXTENSION / "ui" / "media" / "hive.png").read_bytes())
         (root / "nova-bar.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>', encoding="utf-8")
         nova_brand = {
             "product": "NOVA",

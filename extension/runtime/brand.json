@@ -1,7 +1,7 @@
 {
-  "product": "Frontier-HVE",
+  "product": "HIVE",
   "prefix": "aria",
   "state_dir": ".aria",
-  "logo": "extension/ui/media/aria.png",
-  "activity_icon": "extension/ui/media/hve.svg"
+  "logo": "extension/ui/media/hive.png",
+  "activity_icon": "extension/ui/media/hive-activity.svg"
 }

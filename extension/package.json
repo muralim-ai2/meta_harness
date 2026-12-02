@@ -1,11 +1,11 @@
 {
   "name": "frontier-hve",
-  "displayName": "Frontier-HVE",
-  "description": "Enterprise AI harness for GitHub Copilot: Frontier-HVE agents with a verified feature loop, graph workflow, guards and human-ticked PRs.",
-  "version": "0.28.7",
+  "displayName": "HIVE",
+  "description": "Enterprise AI harness for GitHub Copilot: HIVE agents with a verified feature loop, graph workflow, guards and human-ticked PRs.",
+  "version": "0.28.8",
   "publisher": "pwc",
   "license": "UNLICENSED",
-  "icon": "ui/media/aria.png",
+  "icon": "ui/media/hive.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/muralim-ai2/Frontier-HVE"
@@ -26,8 +26,8 @@
       "activitybar": [
         {
           "id": "frontierHve",
-          "title": "Frontier-HVE",
-          "icon": "ui/media/hve.svg"
+          "title": "HIVE",
+          "icon": "ui/media/hive-activity.svg"
         }
       ]
     },
@@ -53,51 +53,51 @@
     "commands": [
       {
         "command": "frontierHve.setup",
-        "title": "Frontier-HVE: Set up"
+        "title": "HIVE: Set up"
       },
       {
         "command": "frontierHve.installHarnesses",
-        "title": "Frontier-HVE: Install for other harnesses (Copilot CLI, Claude, Codex, Cursor, cloud agent)"
+        "title": "HIVE: Install for other harnesses (Copilot CLI, Claude, Codex, Cursor, cloud agent)"
       },
       {
         "command": "frontierHve.researchTelemetry",
-        "title": "Frontier-HVE: Turn on research telemetry (benchmarks only)"
+        "title": "HIVE: Turn on research telemetry (benchmarks only)"
       },
       {
         "command": "frontierHve.researchTelemetryOff",
-        "title": "Frontier-HVE: Turn off research telemetry"
+        "title": "HIVE: Turn off research telemetry"
       },
       {
         "command": "frontierHve.installPlugin",
-        "title": "Frontier-HVE: Install plugin (expertise pack)"
+        "title": "HIVE: Install plugin (expertise pack)"
       },
       {
         "command": "frontierHve.managePlugins",
-        "title": "Frontier-HVE: Manage plugins (expertise packs)"
+        "title": "HIVE: Manage plugins (expertise packs)"
       },
       {
         "command": "frontierHve.openMissionControl",
-        "title": "Frontier-HVE: Open Mission Control"
+        "title": "HIVE: Open Mission Control"
       },
       {
         "command": "frontierHve.refreshMissionControl",
-        "title": "Frontier-HVE: Refresh Mission Control"
+        "title": "HIVE: Refresh Mission Control"
       },
       {
         "command": "frontierHve.selectWorkspace",
-        "title": "Frontier-HVE: Select Mission Control workspace"
+        "title": "HIVE: Select Mission Control workspace"
       },
       {
         "command": "frontierHve.newAsk",
-        "title": "Frontier-HVE: New ask"
+        "title": "HIVE: New ask"
       },
       {
         "command": "frontierHve.editPlan",
-        "title": "Frontier-HVE: Edit plan"
+        "title": "HIVE: Edit plan"
       }
     ],
     "configuration": {
-      "title": "Frontier-HVE",
+      "title": "HIVE",
       "properties": {
         "frontierHve.pluginIndex": {
           "type": "string",

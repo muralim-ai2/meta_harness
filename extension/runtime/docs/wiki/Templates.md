@@ -1,16 +1,16 @@
 # Configured Deliverable Templates
 
-Frontier-HVE includes versioned Markdown templates for Product Requirements
+HIVE includes versioned Markdown templates for Product Requirements
 Documents (`prd`), Technical Design Specifications (`technicalDesign`) and Test
 Strategies (`testStrategy`). They are bundled in the extension runtime, not read
 from any other installed extension. Only the requested document types are loaded.
 
 ## End-User Workflow
 
-After installing the updated VSIX and running **Frontier-HVE: Set up**, ask
-`Frontier-HVE Lite`, `Frontier-HVE creator-flow`, `Frontier-HVE creator-github` or `Frontier-HVE single` to create
+After installing the updated VSIX and running **HIVE: Set up**, ask
+`HIVE Lite`, `HIVE creator-flow`, `HIVE creator-github` or `HIVE single` to create
 the documents. For example: "Create a PRD, technical design specification and
-test strategy for the employee leave portal." `Frontier-HVE product-manager` authors PRDs
+test strategy for the employee leave portal." `HIVE product-manager` authors PRDs
 only (see [Product Manager](Product-Manager.md)).
 
 Defaults work without configuration. Output locations are:
@@ -29,7 +29,7 @@ minimal, evaluation and specialist agents are not document-authoring entry point
 An agent can limit which types its prompt hook registers with the
 `HVE_TEMPLATE_TYPES` environment variable on its `template_guard.py` hooks (a
 comma list of `prd`, `technicalDesign`, `testStrategy`; an unknown type is an
-error). `Frontier-HVE product-manager` sets `prd`, so a request that also names a technical
+error). `HIVE product-manager` sets `prd`, so a request that also names a technical
 design does not leave an unwritten document blocking its Stop gate. Without the
 variable, all three types are registered.
 

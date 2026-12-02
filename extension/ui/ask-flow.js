@@ -214,7 +214,8 @@ async function messageInChat(mc, askId, query) {
   const ask = listAsks(mc.target().uri.fsPath).find(row => row.id === askId);
   if (!ask) throw new Error(`No ask ${askId} in this project.`);
   const own = (mc.state.activity?.chats || []).find(chat => chat.asks.some(link => link.ask === askId));
-  await openChat(mc, ask, own ? { target: 'own', chat: own } : { target: 'new' }, query, ask.agent);
+  const mode = BRAND.prefix === 'aria' ? ask.agent.replace(/^(?:Frontier-HVE|ARIA) /, `${BRAND.product} `) : ask.agent;
+  await openChat(mc, ask, own ? { target: 'own', chat: own } : { target: 'new' }, query, mode);
 }
 
 /** Let the user pick or create a folder outside this workspace for a different project, keep the brief for it, and open it in a new window.

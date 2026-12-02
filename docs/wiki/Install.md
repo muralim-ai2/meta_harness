@@ -12,10 +12,10 @@ Frontier HVE ships as one VS Code extension (VSIX). Installing it is the only re
 
 ## Install
 
-1. Get `aria-<version>.vsix` (from a release, or build it, see below).
-2. Extensions view → `...` → **Install from VSIX...**, or `code --install-extension aria-<version>.vsix`.
+1. Get `hive-<version>.vsix` (from a release, or build it, see below).
+2. Extensions view → `...` → **Install from VSIX...**, or `code --install-extension hive-<version>.vsix`.
 3. Click **Reload Window** when asked.
-4. Open your project folder, open the Chat view, start a **new chat with Session Target: Local**, and pick an **HVE** or **Frontier** agent ([Agents](Agents.md)). How a piece of work then runs: [Ways of working](Ways-of-Working.md). The **HVE icon in the Activity Bar** opens [Mission Control](Mission-Control.md).
+4. Open your project folder, open the Chat view, start a **new chat with Session Target: Local**, and pick a delivery agent ([Agents](Agents.md)). How a piece of work then runs: [Ways of working](Ways-of-Working.md). The **hexagon in the Activity Bar** opens [Mission Control](Mission-Control.md).
 5. The agents work with Session Target **Local** or **Copilot**. For Copilot CLI, the Copilot cloud agent, Claude Code, Codex and Cursor, run **ARIA: Install for other harnesses** ([Adapters](Adapters.md)).
 
 On activation the extension finds Python, renders the agents and skills into its storage with that Python launcher and the runtime path, and registers them in `chat.pluginLocations`. It does this again after an update or when Python appears. The hooks create `<workspace>/.aria/` the first time they run.
@@ -49,18 +49,18 @@ Upgrading from a version that kept its state in `.hve/`: on start the extension 
 From the repository:
 
 ```powershell
-python extension/build.py --package extension/aria-<version>.vsix
+python extension/build.py --package extension/hive-<version>.vsix
 ```
 
-`brand.json` in the repository root controls the product name, agent/export prefix, workspace state folder, Mission Control header/extension logo, and VS Code Activity Bar icon:
+`brand.json` in the repository root controls the product name, agent/export prefix, workspace state folder, Mission Control header/extension logo, and VS Code Activity Bar icon. The current default keeps the original technical identifiers, so the display-name and artwork change needs no workspace migration:
 
 ```json
 {
-  "product": "ARIA",
+  "product": "HIVE",
   "prefix": "aria",
   "state_dir": ".aria",
-  "logo": "extension/ui/media/aria.png",
-  "activity_icon": "extension/ui/media/aria.svg"
+  "logo": "extension/ui/media/hive.png",
+  "activity_icon": "extension/ui/media/hive-activity.svg"
 }
 ```
 

@@ -1,6 +1,6 @@
 # Mission Control
 
-Mission Control is the Frontier HVE sidebar (marked **Early release**: features may change). Click the **HVE icon in the Activity Bar** (the left edge of VS Code) to see what the agent is doing right now, with the **Harness files** pane below it; any page link opens the dashboard in the editor (**ARIA: Open Mission Control** does too). It ships inside the Frontier HVE extension; there is nothing else to install.
+Mission Control is the Frontier HVE sidebar (marked **Early release**: features may change). Click the **hexagon in the Activity Bar** (the left edge of VS Code) to see what the agent is doing right now, with the **Harness files** pane below it; any page link opens the dashboard in the editor (**ARIA: Open Mission Control** does too). It ships inside the Frontier HVE extension; there is nothing else to install.
 
 ## Asks and chats
 

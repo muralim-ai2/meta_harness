@@ -96,7 +96,7 @@ def by_agent(path: Path = CATALOG) -> dict[str, Json]:
     for p in load(path):
         pid = p["id"]
         keys = (p["agent"], p["agent"].lower().replace(" ", "-"), f"{BRAND['product']} {pid}", f"{BRAND['prefix']}-{pid}",
-                f"ARIA {pid}", f"aria-{pid}", f"HVE {pid}", f"hve-{pid}", pid)
+                f"Frontier-HVE {pid}", f"ARIA {pid}", f"aria-{pid}", f"HVE {pid}", f"hve-{pid}", pid)
         for key in keys:
             indexed[key] = p
     return indexed

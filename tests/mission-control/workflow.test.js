@@ -25,7 +25,7 @@ test('new ask creates a real ask only after a confirmation, then opens an empty 
   const fixture = mission(t);
   const state = await create(fixture, 'onboarding');
   assert.match(state.ask.id, /-onboarding$/);
-  assert.equal(state.ask.agent, 'Frontier-HVE Lite');
+  assert.equal(state.ask.agent, 'HIVE Lite');
   assert.ok(fixture.controls.calls.some(call => call[0] === 'confirmation' && call[1].includes(path.basename(fixture.root))));
   const chat = fixture.controls.calls.filter(call => String(call[0]).startsWith('workbench.action.chat.'));
   assert.deepEqual(chat.map(call => call[0]), ['workbench.action.chat.open', 'workbench.action.chat.newLocalChat', 'workbench.action.chat.open']);
@@ -57,6 +57,10 @@ test('requested changes persist through the guarded API and the new ask opens on
 test('Refine on a done stage reopens it and hands the request to the ask\'s agent in Chat; the stage links the files and decisions to review', async t => {
   const fixture = mission(t);
   const state = await create(fixture, 'changes');
+  const contractFile = path.join(fixture.root, '.aria', 'asks', state.ask.id, 'contract.json');
+  const legacy = JSON.parse(fs.readFileSync(contractFile, 'utf8'));
+  legacy.agent = 'Frontier-HVE Lite';
+  fs.writeFileSync(contractFile, JSON.stringify(legacy));
   fs.mkdirSync(path.join(fixture.root, 'docs'));
   fs.writeFileSync(path.join(fixture.root, 'docs', 'policy.md'), '# Policy\n');
   fixture.controls.inputs.push('Built docs/policy.md and checked it in the chat.');
@@ -76,7 +80,8 @@ test('Refine on a done stage reopens it and hands the request to the ask\'s agen
   assert.match(calls.find(call => call[0] === 'confirmation')[2].detail, /sets the stage back to active and opens the ask's chat/);
   const chat = calls.filter(call => call[0] === 'workbench.action.chat.open').at(-1)[1];
   assert.equal(chat.isPartialQuery, true, 'filled in, never sent for the user');
-  assert.equal(chat.mode, 'Frontier-HVE Lite');
+  assert.equal(chat.mode, 'HIVE Lite');
+  assert.equal(after.ask.agent, 'Frontier-HVE Lite', 'route to the renamed agent without rewriting the historical ask');
   assert.match(chat.query, new RegExp(`^Changes requested on stage:deliver \\(“[^”]+”\\) of ask ${state.ask.id}: Add a review stage before delivery`));
   assert.match(chat.query, /update plan\.md, run `lifecycle\.py plan-sync`[\s\S]*lifecycle\.py stage deliver done/);
   assert.ok(chat.attachFiles.some(file => file.fsPath.endsWith('request.md')));

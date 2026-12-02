@@ -1,12 +1,17 @@
-# Frontier HVE
+# HIVE
+
+<p align="center">
+  <img src="docs/images/hive-core.png" width="360" alt="HIVE Core connects telemetry, loop engineering, graph memory, output evaluation, templates and the HIVE Kit."><br>
+  <sub>Meta Harness for Hyper Velocity engineering</sub>
+</p>
 
 **From AI-generated code to evidence-backed software delivery.**
 
-Frontier HVE is an enterprise AI harness built on GitHub Copilot in VS Code. It engineers the system around the model: the context it sees, the tools it can use, the loops it can repeat, the evidence it must produce, and the decisions that remain human. Five delivery modes connect prompt, context, harness, loop and graph engineering in one inspectable workspace.
+HIVE is an enterprise AI harness built on GitHub Copilot in VS Code. It engineers the system around the model: the context it sees, the tools it can use, the loops it can repeat, the evidence it must produce, and the decisions that remain human. Five delivery modes connect prompt, context, harness, loop and graph engineering in one inspectable workspace.
 
 **Quality > cost > token efficiency > latency > cache efficiency.** These are the five outcome pillars, distinct from the five engineering layers. Each delivery flow in section 2 maps to these outcomes in section 6.
 
-| Frontier HVE in 60 seconds | What makes it concrete |
+| HIVE in 60 seconds | What makes it concrete |
 |---|---|
 | Evidence-backed delivery | A feature passes only after its locked check succeeds and its change is committed |
 | Two kinds of graph engineering | Graphify retrieves code relationships; `creator-flow` controls evidence-gated delivery stages |
@@ -17,19 +22,19 @@ Frontier HVE is an enterprise AI harness built on GitHub Copilot in VS Code. It 
 
 The proposition is testable: **does the harness produce better verified work for the resources consumed?** A larger agent team, a longer loop, or another plugin is not an improvement until the evidence says so.
 
-The design follows [reference/Enterprise AI Harness Blueprint v3.html](reference/Enterprise%20AI%20Harness%20Blueprint%20v3.html). Sections 1–11 below follow the blueprint; each one says what Frontier HVE implements and where it deliberately differs.
+The design follows [reference/Enterprise AI Harness Blueprint v3.html](reference/Enterprise%20AI%20Harness%20Blueprint%20v3.html). Sections 1–11 below follow the blueprint; each one says what HIVE implements and where it deliberately differs.
 
 > **Evidence boundary.** Core mechanisms have unit-test coverage; built, partial, optional and deferred capabilities are distinguished below. Items become *validated* only when the user confirms them in [tracker.json](tracker.json). Live runs exist for the three baseline modes; the newer loop, flow and GitHub workflows are not yet validated live. This is not yet proof of production readiness or a measured harness-only advantage.
 
 ---
 
-## Install the Frontier HVE extension
+## Install the HIVE extension
 
-Install the VSIX and reload; the extension finds Python (3.11+ as `python`, `python3` or `py -3`), renders the HVE agents and skills and registers them. Without Python the agents run without guards and say so. Then pick an **HVE** agent in a new chat with Session Target: Local. Requirements, the optional **ARIA: Set up**, checking an install with the provenance report, updating and building the VSIX: [docs/wiki/Install.md](docs/wiki/Install.md). Agents and their guardrails: [docs/wiki/Agents.md](docs/wiki/Agents.md).
+Install the VSIX and reload; the extension finds Python (3.11+ as `python`, `python3` or `py -3`), renders the HIVE agents and skills and registers them. Without Python the agents run without guards and say so. Then pick a **HIVE** agent in a new chat with Session Target: Local. Requirements, the optional **HIVE: Set up**, checking an install with the provenance report, updating and building the VSIX: [docs/wiki/Install.md](docs/wiki/Install.md). Agents and their guardrails: [docs/wiki/Agents.md](docs/wiki/Agents.md).
 
 Workspace state goes to `<workspace>/.aria/` (profile, interventions, loadouts). The Copilot telemetry export is only for research metrics and has its own command (D-032, D-047).
 
-**Mission Control (D-063 to D-067).** The **HVE icon in the Activity Bar** opens a live sidebar: a dropdown of the project's asks (an ask is one piece of work; **Make active** reopens an earlier one), what the agent is doing now (from Copilot Chat's transcripts of the window), its to-do list, what needs you, and the ask's plan, checks and sign-offs. Each ask lists its chats: those that created or reopened it, edited its files, or were opened for it with **New ask**: a title and an optional description, the harness's `where` recommendation (a different project goes to a new workspace, a follow-up continues the open ask), then the chat of your choice opens with a starter message filled in but not sent. A **Harness files** pane below it lists everything under `.aria/` and `.harness/` as a resizable tree. The dashboard shows the plan as formatted text with **Edit plan**, every step of the chosen chat, the ask's folder as a tree (**Files**), token use when research telemetry is on (one switch), skills and expertise packs. It never runs a check, starts an agent or writes into Chat: [docs/wiki/Mission-Control.md](docs/wiki/Mission-Control.md).
+**Mission Control (D-063 to D-067).** The **HIVE icon in the Activity Bar** opens a live sidebar: a dropdown of the project's asks (an ask is one piece of work; **Make active** reopens an earlier one), what the agent is doing now (from Copilot Chat's transcripts of the window), its to-do list, what needs you, and the ask's plan, checks and sign-offs. Each ask lists its chats: those that created or reopened it, edited its files, or were opened for it with **New ask**: a title and an optional description, the harness's `where` recommendation (a different project goes to a new workspace, a follow-up continues the open ask), then the chat of your choice opens with a starter message filled in but not sent. A **Harness files** pane below it lists everything under `.aria/` and `.harness/` as a resizable tree. The dashboard shows the plan as formatted text with **Edit plan**, every step of the chosen chat, the ask's folder as a tree (**Files**), token use when research telemetry is on (one switch), skills and expertise packs. It never runs a check, starts an agent or writes into Chat: [docs/wiki/Mission-Control.md](docs/wiki/Mission-Control.md).
 
 **Configured deliverables.** The authoring agents use bundled PRD, Technical Design Specification and Test Strategy templates. Teams can commit `frontier-hve.templates.json` to select company templates and output locations. The template manager initializes documents without overwriting existing files and validates structure, placeholders and template provenance before handoff. Configuration, commands and enforcement limits: [Templates](docs/wiki/Templates.md).
 
@@ -54,13 +59,13 @@ Workspace state goes to `<workspace>/.aria/` (profile, interventions, loadouts).
 | `creator-flow` | Graph workflow: Designer → Prototyper → Builder ⇄ Architect → Sweeper → Grower ⇄ Maintainer | [.github/agents/creator-flow.agent.md](.github/agents/creator-flow.agent.md) and six `flow-*` stage agents |
 | `creator-github` | Product work: GitHub PRs the user ticks, human-picked parallel options; tick recording and guardrail hooks are wired in the agent | [.github/agents/creator-github.agent.md](.github/agents/creator-github.agent.md) |
 
-The installed extension ships the same five agents with an **HVE** prefix ([extension/agents](extension/agents)), plus `ARIA skill-evaluator` for onboarding a user's own skills, `ARIA azure-devops` for Azure DevOps work items, pull requests and builds through Microsoft's Azure DevOps MCP server (D-042), and `ARIA product-manager` for PRDs and backlogs (D-044, [Product Manager](docs/wiki/Product-Manager.md)); they work on the open workspace itself instead of `.aria/outputs/<mode>/current/`, and leave out the research-only metrics and Graphify hooks. They have no model pin and no time budget: they run on the model chosen in the picker, including Auto (D-033).
+The installed extension offers four delivery agents: **HIVE Auto**, **HIVE Collab**, **HIVE Lite** and **HIVE Prototype Creator**. They work in the open workspace. The [agent guide](docs/wiki/Agents.md) distinguishes these from the research modes and describes the specialist agents.
 
 **Other clients (D-042).** `/export-harness` (or `python <extension>/runtime/tools/adapters/export.py <claude|cursor|codex|vscode> . [--ado <organization>]`) exports the agents users pick (`aria-lite`, `aria-auto`, `aria-collab`, `aria-prototype-creator`), `aria-azure-devops` and the agents they name, the plugin skills and the guard hooks to Claude Code (`claude --agent aria-lite`), Cursor (`/aria-lite`) or Codex CLI (`$aria-lite`, project only), and adds the `ado` MCP server (`@azure-devops/mcp`, harness domains only). Names and the state folder come from [brand.json](brand.json). [agent_compat.py](hooks/agent_compat.py) maps each client's hook payloads to the VS Code shape so the same hooks run everywhere. Protocol-tested, not yet run live. How to use it, per-client guards and troubleshooting: [docs/wiki/Adapters.md](docs/wiki/Adapters.md); test results and gaps: [research/findings/phase-10-adapters.md](research/findings/phase-10-adapters.md).
 
 All agents pin their model in the agent file; `metrics.py flush` rejects a run served by another model. `minimal` and `single` stop hard after 10 minutes. The three creator agents get 15 minutes; then VS Code asks the user to allow the next tool call, and each allowed call adds 15 more minutes (D-030).
 
-**Sub-agents can run on a different model than the session (D-036).** VS Code picks a Local sub-agent's model in this order: a `model` the main agent passes to the sub-agent tool; the custom agent's own `model` property; Auto, if `chat.subagents.defaultToAuto` is on; otherwise the main model ([docs](https://code.visualstudio.com/docs/copilot/agents/subagents#_select-the-model-for-a-subagent)). Built-in helpers carry their own fast model: the Explore sub-agent ran on Claude Haiku 4.5 under a Claude Opus 5.5 session, and run a187413b recorded `gpt-5.6-luna` sub-agent calls under `gpt-5.6-sol`. Requested models above the main model's cost tier are refused. So the reasoning level set for the session does not carry over to every sub-agent: the research flow stage agents pin their model, the HVE product agents inherit the picker's model, and `metrics.py` records each sub-agent call's model separately.
+**Sub-agents can run on a different model than the session (D-036).** VS Code picks a Local sub-agent's model in this order: a `model` the main agent passes to the sub-agent tool; the custom agent's own `model` property; Auto, if `chat.subagents.defaultToAuto` is on; otherwise the main model ([docs](https://code.visualstudio.com/docs/copilot/agents/subagents#_select-the-model-for-a-subagent)). Built-in helpers carry their own fast model: the Explore sub-agent ran on Claude Haiku 4.5 under a Claude Opus 5.5 session, and run a187413b recorded `gpt-5.6-luna` sub-agent calls under `gpt-5.6-sol`. Requested models above the main model's cost tier are refused. So the reasoning level set for the session does not carry over to every sub-agent: the research flow stage agents pin their model, the HIVE product agents inherit the picker's model, and `metrics.py` records each sub-agent call's model separately.
 
 ---
 
@@ -68,9 +73,9 @@ All agents pin their model in the agent file; `metrics.py flush` rejects a run s
 
 ![Engineering progression: prompt, context, harness, loop and graph engineering around a fixed model](docs/images/engineering-progression.svg)
 
-Each layer widens what is engineered while the model stays fixed. Frontier HVE covers every layer:
+Each layer widens what is engineered while the model stays fixed. HIVE covers every layer:
 
-| Layer | In Frontier HVE |
+| Layer | In HIVE |
 |---|---|
 | Prompt | Mode prompts in `.agent.md` files; concise rules, definition of done, autonomy and time-budget instructions |
 | Context | Typed user memory ([hooks/profile_detector.py](hooks/profile_detector.py)), sub-agent return cap ([hooks/compaction.py](hooks/compaction.py)), explicit tool lists, Graphify code graph |
@@ -80,7 +85,7 @@ Each layer widens what is engineered while the model stays fixed. Frontier HVE c
 
 ## 2. Architecture
 
-The blueprint names the Copilot SDK as runtime. Frontier HVE runs on **VS Code Copilot Chat custom agents with Local hooks**: the same agent loop, configured through `.agent.md` files and hook commands, so no orchestration code has to be hosted.
+The blueprint names the Copilot SDK as runtime. HIVE runs on **VS Code Copilot Chat custom agents with Local hooks**: the same agent loop, configured through `.agent.md` files and hook commands, so no orchestration code has to be hosted.
 
 ### Delivery flows
 
@@ -100,7 +105,7 @@ Cordis's **"everything is a plugin"** philosophy is a design reference: keep cap
 
 ```
 .github/agents/            minimal, single, creator, creator-flow, creator-github, flow-* stage agents (research)
-extension/                 VS Code extension: HVE agent templates, setup command, build script, plugin renderer
+extension/                 VS Code extension: HIVE agent templates, setup command, build script, plugin renderer
 hooks/                     budget, metrics, profile_detector, compaction, graph_refresh, skill_loader,
                            loop_guard, flow_guard, module_guard, no_fallback (git pre-commit), interventions, hve_paths
 tools/observe/             bench, collect, compare, blind, trajectory, otel_prune (research only)
@@ -120,7 +125,7 @@ Machine state is JSON only (`feature_list.json`, `.aria/user_profile.json`, `.ha
 
 ![System flow from identity to adaptation with governance and four metrics](docs/images/system-flow.svg)
 
-| Blueprint node | Frontier HVE implementation |
+| Blueprint node | HIVE implementation |
 |---|---|
 | Identity and behavior | Agent prompts; inferred `explanation_depth` and preferences from [.aria/user_profile.json](.aria/user_profile.json) injected at session start |
 | Context and memory | Graphify MCP (creator), compaction hook, profile memory, explicit tool lists |
@@ -145,7 +150,7 @@ The stack takes advantage of existing runtimes and research without treating eve
 | OpenHands | Worktree isolation for parallel options | Docker sandbox |
 | Hermes | Return-size cap for sub-agents as the compaction mechanism | Turn summarization (hooks cannot rewrite history, D-013) |
 
-| Tool or concept | Adoption status | Role in Frontier HVE |
+| Tool or concept | Adoption status | Role in HIVE |
 |---|---|---|
 | Graphify | Integrated for `creator` | Local AST code graph and MCP retrieval, refreshed as the generated project changes |
 | Loop engineering | Adapted | Anthropic-style initializer/worker lifecycle, script-owned state, verified commits and bounded recovery |
@@ -215,7 +220,7 @@ Budget hooks act at tool boundaries; they cannot interrupt an already-running co
 
 ### Problems these pillars address
 
-| # | Problem | Frontier HVE |
+| # | Problem | HIVE |
 |---|---|---|
 | P1 | Opaque execution, sub-standard output | Built: per-call metrics from OTel, interventions log, [trajectory view](tools/observe/trajectory.py), verification gate |
 | P2 | Token explosion, context rot | Built: Graphify, compaction cap, explicit tool lists, context-growth and rot detection. Headroom not adopted (D-015) |
@@ -228,7 +233,7 @@ Budget hooks act at tool boundaries; they cannot interrupt an already-running co
 
 ### Research tradeoffs: the rabbit holes we avoid
 
-The research contains competing findings, not a universal verdict that loops or multiple agents are bad. These choices are scoped to this harness; external benchmark results and community reports are not Frontier HVE results.
+The research contains competing findings, not a universal verdict that loops or multiple agents are bad. These choices are scoped to this harness; external benchmark results and community reports are not HIVE results.
 
 | Approach | Promise and counter-evidence in the research | Current choice |
 |---|---|---|
@@ -276,7 +281,7 @@ See the [blueprint's ranked problems and research review](reference/Enterprise%2
 | `code-hygiene` | 8 | 2/1/2 | rejected |
 | `ui-content` | 4 | 2/1/2 | rejected |
 | `accessibility` | 0 | 1/3/1 | rejected |
-- **Skill library and budgeted loading (D-037)**: library skills ([skills/admitted](skills/admitted), registry [skills/registry.json](skills/registry.json)) are not discoverable, so they add nothing to ordinary chats. In creator sessions [hooks/skill_loader.py](hooks/skill_loader.py) ranks them per prompt with [recommend.py](tools/skills/recommend.py) (admitted first, then relevance to the prompt, measured lift, size), loads as many as fit the loadout budget (up to 10 skills and 2,000 tokens) by copying them to `.aria/skills/`, offers the rest ranked so the user can tick more (ask-questions `load-skills`), and denies reading any other library skill. Plugin skills stay readable. `/recommend-skills` shows the same ranking on demand with the evidence: [SkillsBench](https://www.skillsbench.ai) (arXiv 2602.12670) found curated skills raise pass rates by 16.6 points on average and that focused skills beat exhaustive bundles. HVE agents load `provisional` and `admitted` skills; research agents load `admitted` only.
+- **Skill library and budgeted loading (D-037)**: library skills ([skills/admitted](skills/admitted), registry [skills/registry.json](skills/registry.json)) are not discoverable, so they add nothing to ordinary chats. In creator sessions [hooks/skill_loader.py](hooks/skill_loader.py) ranks them per prompt with [recommend.py](tools/skills/recommend.py) (admitted first, then relevance to the prompt, measured lift, size), loads as many as fit the loadout budget (up to 10 skills and 2,000 tokens) by copying them to `.aria/skills/`, offers the rest ranked so the user can tick more (ask-questions `load-skills`), and denies reading any other library skill. Plugin skills stay readable. `/recommend-skills` shows the same ranking on demand with the evidence: [SkillsBench](https://www.skillsbench.ai) (arXiv 2602.12670) found curated skills raise pass rates by 16.6 points on average and that focused skills beat exhaustive bundles. HIVE agents load `provisional` and `admitted` skills; research agents load `admitted` only.
 
 | Category | Library skills (admitted) |
 |---|---|
@@ -288,17 +293,17 @@ See the [blueprint's ranked problems and research review](reference/Enterprise%2
 | Research | `web-research`, `analyst` |
 
   The skills are original text; their topics and several ideas were informed by the skill library of [AgentX](https://github.com/jnPiyush/AgentX) (Apache-2.0) and the projects its NOTICE credits. See [skills/authored/NOTICE](skills/authored/NOTICE).
-- **Skill evaluator for extension users (D-039)**: pick the `ARIA skill-evaluator` agent and give it a skill folder. It runs the static gate ([evaluate.py](tools/skills/evaluate.py) `static`), drafts 5 tasks for the user to approve, gets with/without answers from a tool-less `ARIA skill-worker` sub-agent (or from Foundry when `.env.local` is set), has a separate `ARIA skill-judge` sub-agent score blind pairs, and applies the same admission rule. Admitted skills go to the workspace library (`.aria/skill-library/`, `.aria/skills-registry.json`) and load per task like the harness library, never into every chat.
-- **Context-load guardrail (D-039)**: [context_load.py](tools/skills/context_load.py) measures what loads into every request before the user types: every discoverable skill (workspace, user and plugin folders), always-on instructions (`copilot-instructions.md`, `AGENTS.md`, `*.instructions.md` with `applyTo: **`), the agent prompt and an estimate per MCP server. It reports the total, its share of the context window, the top contributors, duplicate and never-measured skills, and warns when the load grows noticeably or takes a large share of the window, with fixes. No fixed token limit. It runs on demand as `/check-context-load`, at **ARIA: Set up** (notification), at the delivery-coach close-out, and at the end of a skill evaluation. Details and invocation: [research/findings/phase-9-skill-evaluator-and-context-load.md](research/findings/phase-9-skill-evaluator-and-context-load.md).
+- **Skill evaluator for extension users (D-039)**: pick the `HIVE skill-evaluator` agent and give it a skill folder. It runs the static gate ([evaluate.py](tools/skills/evaluate.py) `static`), drafts 5 tasks for the user to approve, gets with/without answers from a tool-less `HIVE skill-worker` sub-agent (or from Foundry when `.env.local` is set), has a separate `HIVE skill-judge` sub-agent score blind pairs, and applies the same admission rule. Admitted skills go to the workspace library (`.aria/skill-library/`, `.aria/skills-registry.json`) and load per task like the harness library, never into every chat.
+- **Context-load guardrail (D-039)**: [context_load.py](tools/skills/context_load.py) measures what loads into every request before the user types: every discoverable skill (workspace, user and plugin folders), always-on instructions (`copilot-instructions.md`, `AGENTS.md`, `*.instructions.md` with `applyTo: **`), the agent prompt and an estimate per MCP server. It reports the total, its share of the context window, the top contributors, duplicate and never-measured skills, and warns when the load grows noticeably or takes a large share of the window, with fixes. No fixed token limit. It runs on demand as `/check-context-load`, at **HIVE: Set up** (notification), at the delivery-coach close-out, and at the end of a skill evaluation. Details and invocation: [research/findings/phase-9-skill-evaluator-and-context-load.md](research/findings/phase-9-skill-evaluator-and-context-load.md).
 - **harness-assist plugin (D-029)**: [plugins/harness-assist](plugins/harness-assist) adds the skills `delivery-coach`, `recommend-skills`, `check-context-load`, `export-harness`, `feature-checklist`, `run-tests`, `code-review`, `parallel-options`, `pr-push`, `explain-walkthrough` and `prototype-guardrail`, plus two hook scripts wired into the creator agents. The choice recorder turns the user's ticks in ask-questions answers into files the harness enforces. The prototype guardrail flags code over 5,000 lines, files over 20 MB, non-enterprise components (for example FalkorDB, Tesseract, SQLite, local vector stores) with their licensed Azure alternative, and self-built infrastructure, and names the experts to involve. The extension ships these skills; in this repository enable them with the `chat.pluginLocations` setting.
 - **Explanation depth (D-034)**: the user is never asked how technical they are. Setup asks only how they prefer to build (no code, low code, pro code) as a starting point; the profile then infers `guided`, `balanced` or `expert` from role statements and how prompts are written, so a stated preference can be outweighed by behavior. Agents adapt silently and never label the user.
-- **delivery-coach: protection against vibe-coded production apps (D-035)**: once setup records a build preference, the ARIA Lite agents run every request as a participatory, verified loop. *Initializer*: `feature_list.json`, `tracker.json` and `progress.txt`. *Generator*: one fresh sub-agent per feature. *Evaluator*: the locked unit-test check, a screenshot captured by the check itself for UI features, and a second sub-agent reviewing the diff and screenshot. After each passing feature the user is offered a manual check (`looks right`, `needs changes`, `skip`), recorded by a hook into the tracker. Complex features get a discovery sprint: 2-3 approaches on their own branches and worktrees under `.aria/discovery/`, each built, run and reviewed before the user ticks the winner. For guided and balanced users the skill coaches first (`explain-walkthrough`) and challenges choices that need an enterprise stack or experts (`prototype-guardrail`), so non-experts are not left scaling a prototype without the right stack or design knowledge.
+- **delivery-coach: protection against vibe-coded production apps (D-035)**: once setup records a build preference, the HIVE Lite agents run every request as a participatory, verified loop. *Initializer*: `feature_list.json`, `tracker.json` and `progress.txt`. *Generator*: one fresh sub-agent per feature. *Evaluator*: the locked unit-test check, a screenshot captured by the check itself for UI features, and a second sub-agent reviewing the diff and screenshot. After each passing feature the user is offered a manual check (`looks right`, `needs changes`, `skip`), recorded by a hook into the tracker. Complex features get a discovery sprint: 2-3 approaches on their own branches and worktrees under `.aria/discovery/`, each built, run and reviewed before the user ticks the winner. For guided and balanced users the skill coaches first (`explain-walkthrough`) and challenges choices that need an enterprise stack or experts (`prototype-guardrail`), so non-experts are not left scaling a prototype without the right stack or design knowledge.
 - **Governance**: enforced by local hooks instead of the Microsoft Agent Governance Toolkit: budget stop or user-approved continuation, anti-gaming, git-hook bypass, human-only commands, force-push ban, and pushes or PRs only for branches the user ticked (D-026).
 - **Guardrails (D-025)**: [module_guard.py](hooks/module_guard.py) blocks files over 500 lines; [no_fallback.py](hooks/no_fallback.py) rejects commits that hide errors or ship TODOs.
 
 ## 9. Personas, test suite and metrics
 
-The blueprint's three suites (Minecraft builder, FinCon, OpenHands) are not built yet. Frontier HVE benchmarks one task: the colour-palette web app in [tests/prompts/color-palette.md](tests/prompts/color-palette.md), scored against a 15-check [rubric](tests/prompts/color-palette.rubric.json).
+The blueprint's three suites (Minecraft builder, FinCon, OpenHands) are not built yet. HIVE benchmarks one task: the colour-palette web app in [tests/prompts/color-palette.md](tests/prompts/color-palette.md), scored against a 15-check [rubric](tests/prompts/color-palette.rubric.json).
 
 | Protocol step | Implementation |
 |---|---|
@@ -321,7 +326,7 @@ Baseline, one run per mode (details in [phase-2-baseline-blind-eval.md](research
 
 ## 10. Blindspot detection
 
-| Blindspot | Frontier HVE |
+| Blindspot | HIVE |
 |---|---|
 | B1 Fallback code | Built: AST and regex scan as git pre-commit hook; hook bypass denied |
 | B2 Done without end-to-end check | Partial: a feature flips only after its locked check passes; no browser-test requirement yet |
@@ -338,7 +343,7 @@ Blindspot-coded interventions are logged to [.aria/blindspots/](.aria/blindspots
 
 ## 11. Research adoption
 
-Frontier HVE's distinctive combination is **two graphs, evidence-gated loops, measured skill admission, and human-controlled release choices**, built around an existing runtime. These are engineering choices to evaluate, not claims of new algorithms or guaranteed savings.
+HIVE's distinctive combination is **two graphs, evidence-gated loops, measured skill admission, and human-controlled release choices**, built around an existing runtime. These are engineering choices to evaluate, not claims of new algorithms or guaranteed savings.
 
 - **Integrated or implemented:** Copilot custom agents/hooks/MCP/OTel, Graphify for creator, the Anthropic-style feature loop, deterministic recovery, bounded graph workflows, blind comparison tooling and human-ticked push gates.
 - **Methods adapted:** focused worker context and return caps, SkillsBench/ACES paired evaluation ideas, a local SkillOpt-style gate, and cache-read accounting. The worker return cap is an instruction, not history rewriting or a hard output truncator.
@@ -374,5 +379,5 @@ The full source trail is in the [blueprint](reference/Enterprise%20AI%20Harness%
 | [tests/test_trajectory.py](tests/test_trajectory.py) | Context-rot detector and context growth |
 | [tests/test_loop.py](tests/test_loop.py) | Feature loop, rules R0–R7, guards, push gate, no-fallback scan, module guard, parallel options |
 | [tests/test_flow_plugin.py](tests/test_flow_plugin.py) | `creator-flow` edges, evidence and caps, stage guard, choice recorder, prototype guardrail, plugin skill scan |
-| [tests/test_extension.py](tests/test_extension.py) | Extension build, plugin rendering, and the rendered HVE agents' hooks and loop tools run from a temp workspace |
+| [tests/test_extension.py](tests/test_extension.py) | Extension build, plugin rendering, and the rendered HIVE agents' hooks and loop tools run from a temp workspace |
 | [tests/test_adapters.py](tests/test_adapters.py) | Exports for Claude Code, Cursor, Codex and the Azure DevOps MCP server; exported hooks answer each client's documented payloads |
